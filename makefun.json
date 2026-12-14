@@ -1,0 +1,6 @@
+{
+  "protocol": 1,
+  "runtime": "python",
+  "entrypoint": "main.py",
+  "transcript": "TRANSCRIPT.md"
+}
