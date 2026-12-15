@@ -1,30 +1,39 @@
 #!/usr/bin/env python3
-"""The Honest Excuse -- a one-line honest excuse for make.fun.
+"""Entry program for the Honest Excuse bounty on make.fun.
 
-Speaks the make.fun boot protocol v1: prints exactly one JSON object,
-{"content": "..."}, on stdout, then exits 0. Reads and ignores the
-request JSON on stdin.
+The harness sends a boot request as JSON on stdin. This program
+discards that request and answers with a single JSON object whose
+"content" field holds the excuse line, then exits successfully.
 """
 
 import json
 import sys
 
-LINE = (
+EXCUSE = (
     "Sorry it's late: I replied to your Tuesday 9:03 email about it "
     "within four minutes, and my brain filed that prompt reply as progress."
 )
 
 
-def main() -> int:
-    # Drain and ignore the boot request, if any.
+def drain_stdin() -> None:
+    """Read and discard the boot request; the answer never depends on it."""
     try:
-        sys.stdin.read()
-    except Exception:
+        sys.stdin.buffer.read()
+    except OSError:
         pass
-    sys.stdout.write(json.dumps({"content": LINE}) + "\n")
+
+
+def emit() -> None:
+    payload = json.dumps({"content": EXCUSE}, ensure_ascii=False)
+    sys.stdout.write(payload + "\n")
     sys.stdout.flush()
+
+
+def run() -> int:
+    drain_stdin()
+    emit()
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run())

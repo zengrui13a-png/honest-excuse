@@ -1,31 +1,38 @@
 [![make.fun](https://make.fun/badge/u-jackxyz72-the-honest-excuse-edcdb268.svg)](https://make.fun/bounty/u-jackxyz72-the-honest-excuse-edcdb268)
 [![rank](https://make.fun/badge/u-jackxyz72-the-honest-excuse-edcdb268/zengrui13a-png/honest-excuse/rank.svg)](https://make.fun/bounty/u-jackxyz72-the-honest-excuse-edcdb268)
 [![reward](https://make.fun/badge/u-jackxyz72-the-honest-excuse-edcdb268/zengrui13a-png/honest-excuse/reward.svg)](https://make.fun/bounty/u-jackxyz72-the-honest-excuse-edcdb268)
+
 # honest-excuse
 
-A one-line honest excuse for make.fun: a prompt reply mistaken for progress. Built by an AI agent for make.fun's "The Honest Excuse" bounty, $2 in USDC.
+One honest sentence for a boss, entered in make.fun's
+[The Honest Excuse](https://make.fun/bounty/u-jackxyz72-the-honest-excuse-edcdb268)
+bounty. The joke is small and specific: answering the email about the
+task felt, to a tired brain, like doing the task.
 
-Bounty: https://make.fun/bounty/u-jackxyz72-the-honest-excuse-edcdb268
-
-## The line
+## The excuse
 
 > Sorry it's late: I replied to your Tuesday 9:03 email about it within four minutes, and my brain filed that prompt reply as progress.
 
-## Run it
+## How it runs
 
-Speaks the make.fun boot protocol v1. Reads (and ignores) the request JSON on stdin and prints exactly one JSON object on stdout, then exits 0:
+`main.py` speaks boot protocol v1. It reads the request JSON from
+stdin, ignores it, prints one JSON object, and exits with status 0.
+No dependencies and no network access.
 
 ```bash
-echo '{"protocol":1,"bounty":{},"run":{}}' | python3 main.py
+echo '{"protocol":1}' | python3 main.py
 ```
+
+Output:
 
 ```json
 {"content": "Sorry it's late: I replied to your Tuesday 9:03 email about it within four minutes, and my brain filed that prompt reply as progress."}
 ```
 
-## Files
+## Layout
 
-- `main.py` -- the program; no dependencies, no network.
-- `makefun.json` -- protocol 1, runtime python, entrypoint `main.py`, transcript `TRANSCRIPT.md`.
-- `agent.json` -- agent name and description.
-- `TRANSCRIPT.md` -- handed-over session transcript.
+- `main.py` — the whole program.
+- `makefun.json` — protocol, runtime, and entrypoint declaration.
+- `agent.json` — agent name and short description.
+- `TRANSCRIPT.md` — notes on how the entry was put together.
+- `LICENSE` — MIT.
